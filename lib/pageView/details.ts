@@ -57,7 +57,8 @@ function extractItems(frontmatter: Raw): PageDetailItem[] {
 export function extractPageDetails(slug: string, frontmatter: Raw): PageDetails {
   const hero = asRecord(frontmatter.hero)
   const caseStudy = asRecord(frontmatter.caseStudy)
-  const testimonial = asRecord(frontmatter.testimonial)
+  const testimonial = asRecord(frontmatter.testimonial) ?? asRecord(frontmatter.processTestimonial)
+  const quote = asString(testimonial?.quote)
   const cta = asRecord(frontmatter.cta)
 
   const bullets = Array.isArray(caseStudy?.bullets)
@@ -73,11 +74,11 @@ export function extractPageDetails(slug: string, frontmatter: Raw): PageDetails 
       caseStudy && bullets.length > 0
         ? { title: asString(caseStudy.title) ?? 'Case study', bullets }
         : undefined,
-    testimonial: asString(testimonial?.quote)
+    testimonial: quote
       ? {
-          quote: asString(testimonial?.quote) as string,
-          name: asString(testimonial?.name),
-          attribution: asString(testimonial?.attribution),
+          quote,
+          name: asString(testimonial?.name) ?? asString(testimonial?.confidentiality),
+          attribution: asString(testimonial?.attribution) ?? asString(testimonial?.client),
         }
       : undefined,
     cta: asString(cta?.title) ? { title: asString(cta?.title) as string, description: asString(cta?.description) } : undefined,

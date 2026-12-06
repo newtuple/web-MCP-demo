@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { availableRoleFilters, filterCareerRoles, rolesFromPositions } from '../lib/careers/roles'
+import { availableRoleFilters, filterCareerRoles, rolesFromPositions, type CareersPositionItem } from '../lib/careers/roles'
+import { getPageContent } from '../lib/content'
 
 const roles = rolesFromPositions([
   { title: 'Business Analyst - AI & Generative AI', level: 'Mid-Level', location: 'Pune', type: 'Full-time', jdContent: 'BA JD' },
@@ -9,6 +10,15 @@ const roles = rolesFromPositions([
 ])
 
 describe('careers role filtering (shared by page UI and WebMCP tools)', () => {
+  it('includes the current senior openings with their published job descriptions', () => {
+    const { data } = getPageContent<{ positions: { items: CareersPositionItem[] } }>('careers')
+    const publishedRoles = rolesFromPositions(data.positions.items)
+    expect(publishedRoles).toHaveLength(data.positions.items.length)
+    expect(filterCareerRoles(publishedRoles, { level: 'Senior' }).map((role) => role.title))
+      .toEqual(['Delivery Manager', 'Project Manager - Generative AI Specialist'])
+    expect(filterCareerRoles(publishedRoles, { query: 'Growth Operations Specialist' })).toEqual([])
+  })
+
   it('drops positions without a job description', () => {
     expect(roles).toHaveLength(3)
     expect(roles.map((r) => r.title)).not.toContain('No JD Role')

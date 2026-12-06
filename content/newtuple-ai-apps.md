@@ -62,6 +62,11 @@ phases:
       icon: "Settings"
       description: "24/7 SLA-backed operations, telemetry, incident response, drift prevention and continuous improvement."
 
+processTestimonial:
+  quote: "The Newtuple team was an ideal partner to work with on a time-sensitive initiative, and they proved themselves to be excellent at not just scoping and planning, but execution. They were able to deliver under tight constraints, and we were especially impressed with the thoroughness and organization with which they approached research and requirements gathering, which set the rest of the project up for success."
+  confidentiality: "Confidential"
+  client: "Enterprise Life Sciences Client"
+
 includedFeatures:
   sectionTitle: "Included in Every App"
   sectionDescription: "Enterprise essentials that ship with every application we build, so you never have to bolt them on later."

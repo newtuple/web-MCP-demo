@@ -30,6 +30,11 @@ benefits:
 positions:
   sectionTitle: "Open Positions"
   items:
+    - title: "Delivery Manager"
+      level: "Senior"
+      location: "Pune"
+      type: "Full-time"
+      jdFile: "Delivery Manager.md"
     - title: "Business Analyst - AI & Generative AI"
       level: "Mid-Level"
       location: "Pune"
@@ -41,15 +46,10 @@ positions:
       type: "Full-time"
       jdFile: "Job Description_ Senior Software Engineer (Generative AI) – 4+ Years Experience.md"
     - title: "Project Manager - Generative AI Specialist"
-      level: "Mid-Level"
+      level: "Senior"
       location: "Pune"
       type: "Full-time"
       jdFile: "Project Lead – Generative AI Specialist.md"
-    - title: "Growth Operations Specialist"
-      level: "Mid-Level"
-      location: "Pune"
-      type: "Full-time"
-      jdFile: "Growth Operations Specialist.md"
 
 cta:
   title: "Don't see your role?"

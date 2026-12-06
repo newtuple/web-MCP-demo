@@ -50,6 +50,11 @@ interface NewtupleAiAppsData {
       description: string
     }[]
   }
+  processTestimonial: {
+    quote: string
+    confidentiality: string
+    client: string
+  }
   includedFeatures: {
     sectionTitle: string
     sectionDescription: string
@@ -127,7 +132,7 @@ function AppsHeroVisual({ stats }: { stats: { value: string; label: string }[] }
 }
 
 export default function NewtupleAiAppsContent({ data }: { data: NewtupleAiAppsData }) {
-  const { hero, stats, whatWeOffer, phases, includedFeatures, socialProof, cta } = data
+  const { hero, stats, whatWeOffer, phases, processTestimonial, includedFeatures, socialProof, cta } = data
 
   const phaseItems = phases.items.map((item: any) => ({
     ...item,
@@ -292,6 +297,22 @@ export default function NewtupleAiAppsContent({ data }: { data: NewtupleAiAppsDa
             </StaggerItem>
           ))}
         </StaggerChildren>
+      </Section>
+
+      <Section className="bg-gray-50 py-14 md:py-16">
+        <FadeIn>
+          <figure className="mx-auto max-w-4xl rounded-2xl border border-gray-200/90 bg-white px-6 py-7 shadow-[0_14px_28px_-22px_rgba(15,23,42,0.26)] md:px-8 md:py-8">
+            <blockquote className="text-base font-light leading-relaxed text-gray-600 md:text-lg">
+              &ldquo;{processTestimonial.quote}&rdquo;
+            </blockquote>
+            <figcaption className="mt-5 border-t border-gray-100 pt-4">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--accent-900)]">
+                {processTestimonial.confidentiality}
+              </p>
+              <p className="mt-1 text-sm font-medium text-gray-600">{processTestimonial.client}</p>
+            </figcaption>
+          </figure>
+        </FadeIn>
       </Section>
 
       {/* What's Included */}
