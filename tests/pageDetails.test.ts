@@ -25,6 +25,15 @@ describe('page details extraction (agent-visible site substance)', () => {
     }
   })
 
+  it('includes the Build AI Apps testimonial in the details returned to agents', () => {
+    const details = extractPageDetails('newtuple-ai-apps', load('newtuple-ai-apps'))
+    expect(details.testimonial).toMatchObject({
+      quote: expect.stringContaining('time-sensitive initiative'),
+      name: 'Confidential',
+      attribution: 'Enterprise Life Sciences Client',
+    })
+  })
+
   it('handles empty frontmatter gracefully', () => {
     const details = extractPageDetails('anything', {})
     expect(details.whatWeDo).toEqual([])

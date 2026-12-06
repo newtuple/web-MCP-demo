@@ -55,7 +55,7 @@ A strong understanding of **AI and GenAI applications** will be essential in ide
 
 * **Educational Background:** Bachelor’s or Master’s degree in Business Administration, Computer Science, Data Analytics, or a related field.
 
-* **Experience:** 3–6 years as a Business Analyst or Product Analyst, preferably in **AI/ML-driven products**.
+* **Experience:** 4–7 years as a Business Analyst or Product Analyst, preferably in **AI/ML-driven products**.
 
 * **Knowledge of AI & GenAI:**
 

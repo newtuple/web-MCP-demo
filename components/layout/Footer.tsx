@@ -4,6 +4,7 @@
 import Link from 'next/link'
 import { Linkedin, Twitter, Github } from 'lucide-react'
 import Container from '@/components/ui/Container'
+import CertificationBadges from '@/components/layout/CertificationBadges'
 import { COMPANY, NAV_SERVICES, NAV_ACCELERATORS, NAV_COMPANY } from '@/lib/constants'
 
 export default function Footer() {
@@ -58,6 +59,9 @@ export default function Footer() {
               >
                 <Github className="w-4 h-4" />
               </a>
+            </div>
+            <div className="mt-6">
+              <CertificationBadges />
             </div>
           </div>
 
